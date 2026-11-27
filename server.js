@@ -27,6 +27,29 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static frontend files (HTML, CSS, JS, assets)
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Ensure MySQL database & tables are initialized before handling API requests
+// (Works cleanly on both local server and Vercel serverless cold starts)
+let dbInitPromise = null;
+function ensureDbInitialized() {
+  if (!dbInitPromise) {
+    dbInitPromise = initializeDatabase().catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+}
+
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') return next();
+  try {
+    await ensureDbInitialized();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // ============================================================================
 // REST API Routes
 // ============================================================================
@@ -52,16 +75,20 @@ app.use((err, req, res, next) => {
 });
 
 // ============================================================================
-// Initialize MySQL and Start Server
+// Initialize MySQL and Start Server (Local) / Export App (Vercel)
 // ============================================================================
-initializeDatabase()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`TaskFlow server is running at http://localhost:${PORT}`);
+if (!process.env.VERCEL && require.main === module) {
+  ensureDbInitialized()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`TaskFlow server is running at http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to initialize MySQL database:', err.message);
+      console.error('Please verify your .env MySQL credentials and ensure MySQL is running.');
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Failed to initialize MySQL database:', err.message);
-    console.error('Please verify your .env MySQL credentials and ensure MySQL is running.');
-    process.exit(1);
-  });
+}
+
+module.exports = app;

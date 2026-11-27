@@ -8,8 +8,11 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
+const DB_HOST = process.env.DB_HOST || 'localhost';
+const IS_CLOUD_DB = DB_HOST !== 'localhost' && DB_HOST !== '127.0.0.1';
+
 const DB_CONFIG = {
-  host: process.env.DB_HOST || 'localhost',
+  host: DB_HOST,
   port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
@@ -17,7 +20,10 @@ const DB_CONFIG = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  dateStrings: true // Return DATE/DATETIME/TIMESTAMP as clean strings
+  dateStrings: true, // Return DATE/DATETIME/TIMESTAMP as clean strings
+  ...(IS_CLOUD_DB || process.env.DB_SSL === 'true'
+    ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }
+    : {})
 };
 
 // Connection pool used across all Express routes
@@ -34,7 +40,8 @@ async function initializeDatabase() {
     host: DB_CONFIG.host,
     port: DB_CONFIG.port,
     user: DB_CONFIG.user,
-    password: DB_CONFIG.password
+    password: DB_CONFIG.password,
+    ...(DB_CONFIG.ssl ? { ssl: DB_CONFIG.ssl } : {})
   });
 
   try {
