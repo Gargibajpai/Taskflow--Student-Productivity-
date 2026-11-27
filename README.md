@@ -3,6 +3,8 @@
 > **"Plan it. Do it. Celebrate it. ✨"**  
 > *"Small Steps. Big Dreams. Magical Progress. ✨"*
 
+**Live Demo:** https://taskflow-student-productivity.vercel.app/index.html
+
 TaskFlow is a full-stack web application built for a B.Tech Web Development practical project using **HTML5**, **CSS3**, **Vanilla JavaScript**, **Node.js**, **Express.js**, and **MySQL (`mysql2`)**.
 
 ---
