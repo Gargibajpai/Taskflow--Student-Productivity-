@@ -10,13 +10,16 @@ require('dotenv').config();
 
 const DB_HOST = process.env.DB_HOST || 'localhost';
 const IS_CLOUD_DB = DB_HOST !== 'localhost' && DB_HOST !== '127.0.0.1';
+const RAW_DB_NAME = (process.env.DB_NAME || 'taskflow_db').trim();
+// TiDB Cloud's 'sys' is a restricted system schema; use 'taskflow_db' instead
+const DB_NAME = IS_CLOUD_DB && RAW_DB_NAME.toLowerCase() === 'sys' ? 'taskflow_db' : RAW_DB_NAME;
 
 const DB_CONFIG = {
   host: DB_HOST,
   port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'taskflow_db',
+  database: DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
