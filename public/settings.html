@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="brand">
+          <div class="brand-logo"><i data-lucide="sparkles"></i></div>
+          <div class="brand-text">
+            <h1>TaskFlow</h1>
+            <span>Plan it. Do it. Celebrate it. ✨</span>
+          </div>
+        </div>
+        <div class="nav-section-label">Workspace</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li><a href="/tasks.html" class="nav-link"><i data-lucide="list-todo"></i> My Tasks</a></li>
+            <li><a href="/pending.html" class="nav-link"><i data-lucide="clock"></i> Pending Tasks</a></li>
+            <li><a href="/completed.html" class="nav-link"><i data-lucide="check-circle-2"></i> Completed Tasks</a></li>
+            <li><a href="/calendar.html" class="nav-link"><i data-lucide="calendar-days"></i> Calendar</a></li>
+            <li><a href="/analytics.html" class="nav-link"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+            <li><a href="/settings.html" class="nav-link active"><i data-lucide="settings"></i> Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-xp-card">
+        <div class="sidebar-xp-header">
+          <span id="sidebarLevel">Level 1</span>
+          <i data-lucide="award" style="width:16px;height:16px;"></i>
+        </div>
+        <div class="sidebar-xp-bar"><div class="sidebar-xp-fill" id="sidebarXpBar"></div></div>
+        <div class="sidebar-xp-meta">
+          <span id="sidebarXpLabel">0 XP</span>
+          <span>100 XP / Level</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i data-lucide="menu"></i></button>
+          <h2 style="font-size:1.05rem;font-weight:700;">Settings &amp; Preferences</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="streak-pill"><i data-lucide="flame" style="width:16px;height:16px;"></i><span id="topbarStreak">0 Day Streak</span></div>
+          <div class="xp-pill"><i data-lucide="sparkles" style="width:16px;height:16px;"></i><span id="topbarXp">0 XP</span></div>
+          <div class="user-chip">
+            <div class="user-avatar" id="userAvatar">S</div>
+            <div class="user-chip-info">
+              <div class="user-chip-name" data-user-name>B.Tech Student</div>
+              <div class="user-chip-role">Productivity Mode</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div>
+            <h2 class="page-title">Settings</h2>
+            <p class="page-subtitle">Personalize your display name, theme, accent color, and daily productivity goal.</p>
+          </div>
+        </section>
+
+        <section class="card" style="max-width:720px;">
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="displayNameInput">Display Name *</label>
+                <input type="text" id="displayNameInput" class="form-control" required minlength="2" maxlength="100" />
+              </div>
+
+              <div class="form-group">
+                <label for="emailInput">Student Email *</label>
+                <input type="email" id="emailInput" class="form-control" required maxlength="150" />
+              </div>
+
+              <div class="form-group">
+                <label for="themeSelect">Pastel Theme</label>
+                <select id="themeSelect" class="form-control">
+                  <option value="lavender">Soft Lavender (Default)</option>
+                  <option value="ocean">Ocean Blue</option>
+                  <option value="rose">Rose Pastel</option>
+                  <option value="mint">Fresh Mint</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="accentColorInput">Accent Color</label>
+                <input type="color" id="accentColorInput" class="form-control" style="height:44px;padding:4px;" value="#7c3aed" />
+              </div>
+
+              <div class="form-group full">
+                <label for="dailyGoalRange">
+                  Daily Task Goal: <strong id="dailyGoalValue">3</strong> tasks/day
+                </label>
+                <input type="range" id="dailyGoalRange" min="1" max="15" value="3" style="accent-color:var(--accent);" />
+              </div>
+            </div>
+
+            <div style="margin-top:24px;display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="save"></i> Save Preferences
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>TaskFlow</strong> – Settings</span>
+        <span>Small Steps. Big Dreams. Magical Progress. ✨</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const form = document.getElementById('settingsForm');
+      const rangeInput = document.getElementById('dailyGoalRange');
+      const rangeVal = document.getElementById('dailyGoalValue');
+
+      rangeInput.addEventListener('input', () => {
+        rangeVal.textContent = rangeInput.value;
+      });
+
+      try {
+        const res = await window.TaskFlowApp.apiRequest('/api/settings');
+        const s = res.data;
+        if (s) {
+          document.getElementById('displayNameInput').value = s.display_name || '';
+          document.getElementById('emailInput').value = s.email || '';
+          document.getElementById('themeSelect').value = s.theme || 'lavender';
+          document.getElementById('accentColorInput').value = s.accent_color || '#7c3aed';
+          rangeInput.value = s.daily_goal || 3;
+          rangeVal.textContent = rangeInput.value;
+        }
+      } catch (err) {
+        console.error('Error loading settings:', err);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const payload = {
+          display_name: document.getElementById('displayNameInput').value.trim(),
+          email: document.getElementById('emailInput').value.trim(),
+          theme: document.getElementById('themeSelect').value,
+          accent_color: document.getElementById('accentColorInput').value,
+          daily_goal: Number(rangeInput.value)
+        };
+
+        try {
+          await window.TaskFlowApp.apiRequest('/api/settings', {
+            method: 'PUT',
+            body: JSON.stringify(payload)
+          });
+          await window.TaskFlowApp.syncUserHeaderAndTheme();
+          window.TaskFlowAnimations?.showToast('Settings saved! 🎨', 'Your preferences have been updated.', true);
+        } catch (err) {
+          alert(`Could not save settings: ${err.message}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Pending Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="brand">
+          <div class="brand-logo"><i data-lucide="sparkles"></i></div>
+          <div class="brand-text">
+            <h1>TaskFlow</h1>
+            <span>Plan it. Do it. Celebrate it. ✨</span>
+          </div>
+        </div>
+        <div class="nav-section-label">Workspace</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li><a href="/tasks.html" class="nav-link"><i data-lucide="list-todo"></i> My Tasks</a></li>
+            <li><a href="/pending.html" class="nav-link active"><i data-lucide="clock"></i> Pending Tasks</a></li>
+            <li><a href="/completed.html" class="nav-link"><i data-lucide="check-circle-2"></i> Completed Tasks</a></li>
+            <li><a href="/calendar.html" class="nav-link"><i data-lucide="calendar-days"></i> Calendar</a></li>
+            <li><a href="/analytics.html" class="nav-link"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+            <li><a href="/settings.html" class="nav-link"><i data-lucide="settings"></i> Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-xp-card">
+        <div class="sidebar-xp-header">
+          <span id="sidebarLevel">Level 1</span>
+          <i data-lucide="award" style="width:16px;height:16px;"></i>
+        </div>
+        <div class="sidebar-xp-bar"><div class="sidebar-xp-fill" id="sidebarXpBar"></div></div>
+        <div class="sidebar-xp-meta">
+          <span id="sidebarXpLabel">0 XP</span>
+          <span>100 XP / Level</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i data-lucide="menu"></i></button>
+          <h2 style="font-size:1.05rem;font-weight:700;">Pending Tasks</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="streak-pill"><i data-lucide="flame" style="width:16px;height:16px;"></i><span id="topbarStreak">0 Day Streak</span></div>
+          <div class="xp-pill"><i data-lucide="sparkles" style="width:16px;height:16px;"></i><span id="topbarXp">0 XP</span></div>
+          <div class="user-chip">
+            <div class="user-avatar" id="userAvatar">S</div>
+            <div class="user-chip-info">
+              <div class="user-chip-name" data-user-name>B.Tech Student</div>
+              <div class="user-chip-role">Productivity Mode</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div>
+            <h2 class="page-title">Pending Tasks</h2>
+            <p class="page-subtitle">Click the checkbox on any task to complete it and earn XP! ✨</p>
+          </div>
+          <div class="header-actions">
+            <select id="pendingSort" class="filter-select">
+              <option value="priority">Sort by Priority</option>
+              <option value="deadline_asc">Sort by Deadline</option>
+              <option value="created_desc">Newest First</option>
+            </select>
+            <button type="button" class="btn btn-primary" data-open-add-task>
+              <i data-lucide="plus"></i> Add Task
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <div class="task-list" id="pendingTasksList"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>TaskFlow</strong> – Pending Tasks</span>
+        <span>Small Steps. Big Dreams. Magical Progress. ✨</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="taskModalTitle" style="font-size:1.2rem;font-weight:800;">Add New Task</h3>
+        <button type="button" class="btn-icon" data-close-task-modal><i data-lucide="x"></i></button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskIdInput" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="taskTitleInput">Task Title *</label>
+            <input type="text" id="taskTitleInput" class="form-control" required maxlength="255" placeholder="Enter task title..." />
+          </div>
+          <div class="form-group full">
+            <label for="taskDescInput">Description</label>
+            <textarea id="taskDescInput" class="form-control" rows="2" placeholder="Optional description..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="taskCategoryInput">Category</label>
+            <select id="taskCategoryInput" class="form-control" required>
+              <option value="Academic">Academic</option>
+              <option value="Learning">Learning</option>
+              <option value="Personal Projects">Personal Projects</option>
+              <option value="Career">Career</option>
+              <option value="Event Management">Event Management</option>
+              <option value="Geek Room DSEU">Geek Room DSEU</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriorityInput">Priority</label>
+            <select id="taskPriorityInput" class="form-control" required>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskDueDateInput">Due Date</label>
+            <input type="date" id="taskDueDateInput" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="taskDueTimeInput">Due Time</label>
+            <input type="time" id="taskDueTimeInput" class="form-control" />
+          </div>
+          <div class="form-group full" style="flex-direction:row;align-items:center;gap:10px;">
+            <input type="checkbox" id="taskFocusInput" style="width:18px;height:18px;accent-color:var(--accent);" />
+            <label for="taskFocusInput" style="margin:0;cursor:pointer;">Pin to Today's Focus ⭐</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-task-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="taskSubmitBtn">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.15rem;font-weight:800;color:var(--danger);">Delete Task?</h3>
+        <button type="button" class="btn-icon" data-close-delete-modal><i data-lucide="x"></i></button>
+      </div>
+      <p style="color:var(--text-secondary);font-size:0.92rem;">
+        Are you sure you want to delete <strong id="deleteTaskTitle">this task</strong>?
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-delete-modal>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script>
+    async function loadPending() {
+      const sort = document.getElementById('pendingSort').value;
+      const tasks = await window.TaskManager.fetchTasks({ status: 'pending', sort });
+      window.TaskManager.renderTaskList(
+        document.getElementById('pendingTasksList'),
+        tasks,
+        '🎉 All caught up! No pending tasks left!'
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.TaskManager.initModals(loadPending);
+      loadPending();
+      document.getElementById('pendingSort').addEventListener('change', loadPending);
+    });
+  </script>
+</body>
+</html>

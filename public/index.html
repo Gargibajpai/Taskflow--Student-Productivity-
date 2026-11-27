@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Dashboard | Student Productivity &amp; Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div class="brand-text">
+            <h1>TaskFlow</h1>
+            <span>Plan it. Do it. Celebrate it. ✨</span>
+          </div>
+        </div>
+
+        <div class="nav-section-label">Workspace</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link active"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li><a href="/tasks.html" class="nav-link"><i data-lucide="list-todo"></i> My Tasks</a></li>
+            <li><a href="/pending.html" class="nav-link"><i data-lucide="clock"></i> Pending Tasks</a></li>
+            <li><a href="/completed.html" class="nav-link"><i data-lucide="check-circle-2"></i> Completed Tasks</a></li>
+            <li><a href="/calendar.html" class="nav-link"><i data-lucide="calendar-days"></i> Calendar</a></li>
+            <li><a href="/analytics.html" class="nav-link"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+            <li><a href="/settings.html" class="nav-link"><i data-lucide="settings"></i> Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-xp-card">
+        <div class="sidebar-xp-header">
+          <span id="sidebarLevel">Level 1</span>
+          <i data-lucide="award" style="width:16px;height:16px;"></i>
+        </div>
+        <div class="sidebar-xp-bar">
+          <div class="sidebar-xp-fill" id="sidebarXpBar"></div>
+        </div>
+        <div class="sidebar-xp-meta">
+          <span id="sidebarXpLabel">0 XP</span>
+          <span>100 XP / Level</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-search">
+            <i data-lucide="search"></i>
+            <input type="search" id="quickSearchInput" placeholder="Search tasks (press Enter)..." />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="streak-pill" title="Daily Completion Streak">
+            <i data-lucide="flame" style="width:16px;height:16px;"></i>
+            <span id="topbarStreak">0 Day Streak</span>
+          </div>
+          <div class="xp-pill" title="Total Experience Points">
+            <i data-lucide="sparkles" style="width:16px;height:16px;"></i>
+            <span id="topbarXp">0 XP</span>
+          </div>
+          <div class="user-chip">
+            <div class="user-avatar" id="userAvatar">S</div>
+            <div class="user-chip-info">
+              <div class="user-chip-name" data-user-name>B.Tech Student</div>
+              <div class="user-chip-role">Productivity Mode</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+          <div>
+            <p class="page-greeting" id="currentDateDisplay">Loading date...</p>
+            <h2 class="page-title">Welcome back! Ready to make today productive?</h2>
+            <p class="page-subtitle">Track your academic goals, deadlines, and daily streaks in one place.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" data-open-add-task>
+              <i data-lucide="plus"></i> Add New Task
+            </button>
+          </div>
+        </section>
+
+        <!-- Motivational Quote & Internship Countdown -->
+        <section class="hero-banners">
+          <article class="quote-banner">
+            <div>
+              <span class="quote-badge"><i data-lucide="sparkles" style="width:13px;height:13px;"></i> Daily Motivation</span>
+              <p class="quote-text" id="motivationalQuote">Loading inspiration...</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshQuoteBtn" title="New quote">
+              <i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> Inspire Me
+            </button>
+          </article>
+
+          <article class="countdown-banner">
+            <span class="countdown-label">Internship Deadline · 20 Dec 2026</span>
+            <div class="countdown-days" id="internshipCountdownDays">-- Days</div>
+            <span class="countdown-sub">Remaining to submit application form</span>
+          </article>
+        </section>
+
+        <!-- 4 Statistic Cards -->
+        <section class="stats-grid" aria-label="Task Statistics">
+          <article class="stat-card total">
+            <div>
+              <div class="stat-label">Total Tasks</div>
+              <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="layers"></i></div>
+          </article>
+
+          <article class="stat-card pending">
+            <div>
+              <div class="stat-label">Pending Tasks</div>
+              <div class="stat-value" id="statPending">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="hourglass"></i></div>
+          </article>
+
+          <article class="stat-card completed">
+            <div>
+              <div class="stat-label">Completed Tasks</div>
+              <div class="stat-value" id="statCompleted">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="check-circle-2"></i></div>
+          </article>
+
+          <article class="stat-card overdue">
+            <div>
+              <div class="stat-label">Overdue Tasks</div>
+              <div class="stat-value" id="statOverdue">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="alert-circle"></i></div>
+          </article>
+        </section>
+
+        <!-- Main Dashboard Grid: Today's Focus + Circular Progress & Daily Goal -->
+        <section class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i data-lucide="star" style="color:#f59e0b;"></i> Today's Focus</h3>
+              <a href="/pending.html" class="btn btn-secondary btn-sm">View All Pending</a>
+            </div>
+            <div class="task-list" id="focusTasksList">
+              <div class="empty-state">Loading your focus tasks...</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i data-lucide="target" style="color:#7c3aed;"></i> Overall Progress</h3>
+            </div>
+            <div class="progress-ring-wrap">
+              <div class="circular-progress">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#635bff" />
+                      <stop offset="100%" stop-color="#ec4899" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                  <circle class="ring-fill" id="progressRingFill" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <div class="ring-text">
+                  <span id="completionPctText">0%</span>
+                  <span class="ring-sub">Done</span>
+                </div>
+              </div>
+              <div style="flex:1;">
+                <h4 style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">Daily Goal Tracker</h4>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:10px;" id="dailyGoalText">
+                  0 of 3 tasks completed today
+                </p>
+                <div class="sidebar-xp-bar" style="height:10px;background:#ede9fe;">
+                  <div class="sidebar-xp-fill" id="dailyGoalBar" style="width:0%;"></div>
+                </div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;" id="weeklyScoreText">
+                  Weekly Productivity Score: 0/100
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Subgrid: Weekly Chart, Priority Breakdown, Upcoming Deadlines & Recent Activity -->
+        <section class="dashboard-subgrid">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i data-lucide="bar-chart-2" style="color:#635bff;"></i> Weekly Productivity</h3>
+            </div>
+            <div class="weekly-bars" id="weeklyBarsChart"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i data-lucide="pie-chart" style="color:#ec4899;"></i> Priority Breakdown</h3>
+            </div>
+            <div id="priorityBreakdownList" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i data-lucide="calendar-clock" style="color:#10b981;"></i> Upcoming &amp; Recent</h3>
+            </div>
+            <div id="upcomingDeadlinesList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+            <div style="border-top:1px solid var(--border-color);padding-top:12px;">
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;">RECENT ACTIVITY</div>
+              <div id="recentActivityList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>TaskFlow</strong> – Gamified Student Productivity &amp; Task Manager</span>
+        <span>Small Steps. Big Dreams. Magical Progress. ✨</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add / Edit Task Modal -->
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="taskModalTitle" style="font-size:1.2rem;font-weight:800;">Add New Task</h3>
+        <button type="button" class="btn-icon" data-close-task-modal aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskIdInput" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="taskTitleInput">Task Title *</label>
+            <input type="text" id="taskTitleInput" class="form-control" required maxlength="255" placeholder="e.g., Complete WebD Practical File" />
+          </div>
+          <div class="form-group full">
+            <label for="taskDescInput">Description</label>
+            <textarea id="taskDescInput" class="form-control" rows="2" placeholder="Optional notes or subtasks..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="taskCategoryInput">Category</label>
+            <select id="taskCategoryInput" class="form-control" required>
+              <option value="Academic">Academic</option>
+              <option value="Learning">Learning</option>
+              <option value="Personal Projects">Personal Projects</option>
+              <option value="Career">Career</option>
+              <option value="Event Management">Event Management</option>
+              <option value="Geek Room DSEU">Geek Room DSEU</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriorityInput">Priority</label>
+            <select id="taskPriorityInput" class="form-control" required>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskDueDateInput">Due Date</label>
+            <input type="date" id="taskDueDateInput" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="taskDueTimeInput">Due Time (Optional)</label>
+            <input type="time" id="taskDueTimeInput" class="form-control" />
+          </div>
+          <div class="form-group full" style="flex-direction:row;align-items:center;gap:10px;">
+            <input type="checkbox" id="taskFocusInput" style="width:18px;height:18px;accent-color:var(--accent);" />
+            <label for="taskFocusInput" style="margin:0;cursor:pointer;">Pin to Today's Focus ⭐</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-task-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="taskSubmitBtn">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.15rem;font-weight:800;color:var(--danger);">Delete Task?</h3>
+        <button type="button" class="btn-icon" data-close-delete-modal aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p style="color:var(--text-secondary);font-size:0.92rem;">
+        Are you sure you want to delete <strong id="deleteTaskTitle">this task</strong>? This action cannot be undone.
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-delete-modal>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script>
+    async function loadDashboard() {
+      try {
+        const res = await window.TaskFlowApp.apiRequest('/api/analytics');
+        const { summary, priorityBreakdown, weeklyProductivity, recentActivity, upcomingDeadlines, focusTasks, gamification } = res.data;
+
+        // 1. Stat cards
+        document.getElementById('statTotal').textContent = summary.totalTasks;
+        document.getElementById('statPending').textContent = summary.pendingTasks;
+        document.getElementById('statCompleted').textContent = summary.completedTasks;
+        document.getElementById('statOverdue').textContent = summary.overdueTasks;
+
+        // 2. Circular progress ring
+        const pct = summary.completionPercentage || 0;
+        document.getElementById('completionPctText').textContent = `${pct}%`;
+        const circumference = 314;
+        const offset = circumference - (pct / 100) * circumference;
+        document.getElementById('progressRingFill').style.strokeDashoffset = offset;
+
+        // 3. Daily goal tracker
+        const goal = gamification.dailyGoal || 3;
+        const todayDone = summary.todayCompleted || 0;
+        document.getElementById('dailyGoalText').textContent = `${todayDone} of ${goal} tasks completed today`;
+        document.getElementById('dailyGoalBar').style.width = `${Math.min(100, Math.round((todayDone / goal) * 100))}%`;
+        document.getElementById('weeklyScoreText').textContent = `Weekly Productivity Score: ${summary.weeklyScore}/100`;
+
+        // 4. Today's Focus tasks
+        const focusContainer = document.getElementById('focusTasksList');
+        window.TaskManager.renderTaskList(
+          focusContainer,
+          focusTasks,
+          'No tasks pinned to Today\'s Focus yet! Star a pending task to prioritize it.'
+        );
+
+        // 5. Weekly Productivity Bars (last 7 days)
+        const barsContainer = document.getElementById('weeklyBarsChart');
+        barsContainer.innerHTML = '';
+        const dayMap = new Map();
+        weeklyProductivity.forEach((row) => dayMap.set(String(row.day).slice(0, 10), Number(row.count)));
+
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          const label = d.toLocaleDateString('en-US', { weekday: 'short' });
+          days.push({ iso, label, count: dayMap.get(iso) || 0 });
+        }
+        const maxCount = Math.max(1, ...days.map((d) => d.count));
+
+        days.forEach((d, idx) => {
+          const heightPct = Math.max(18, Math.round((d.count / maxCount) * 100));
+          const col = document.createElement('div');
+          col.className = 'weekly-col';
+          col.innerHTML = `
+            <div class="weekly-track">
+              <div class="weekly-fill ${idx === 6 ? 'highlight' : ''}" style="height:${heightPct}%">
+                ${d.count > 0 ? d.count : ''}
+              </div>
+            </div>
+            <span class="weekly-day">${d.label}</span>
+          `;
+          barsContainer.appendChild(col);
+        });
+
+        // 6. Priority Breakdown
+        const priorityContainer = document.getElementById('priorityBreakdownList');
+        priorityContainer.innerHTML = '';
+        ['High', 'Medium', 'Low'].forEach((level) => {
+          const found = priorityBreakdown.find((p) => p.priority === level) || { total: 0, completed: 0, pending: 0 };
+          const pctLevel = found.total > 0 ? Math.round((found.completed / found.total) * 100) : 0;
+          const badgeClass = `badge-${level.toLowerCase()}`;
+          const item = document.createElement('div');
+          item.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="badge ${badgeClass}">${level}</span>
+              <span style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">${found.pending} pending · ${found.completed} done</span>
+            </div>
+            <div class="sidebar-xp-bar" style="height:8px;background:#f1effa;">
+              <div class="sidebar-xp-fill" style="width:${pctLevel}%;"></div>
+            </div>
+          `;
+          priorityContainer.appendChild(item);
+        });
+
+        // 7. Upcoming Deadlines
+        const deadlineContainer = document.getElementById('upcomingDeadlinesList');
+        deadlineContainer.innerHTML = '';
+        if (upcomingDeadlines.length === 0) {
+          deadlineContainer.innerHTML = '<div style="font-size:0.84rem;color:var(--text-muted);">No upcoming deadlines set.</div>';
+        } else {
+          upcomingDeadlines.forEach((t) => {
+            const daysLeft = window.TaskFlowApp.getDaysRemaining(t.due_date);
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:var(--bg-surface-soft);font-size:0.84rem;';
+            row.innerHTML = `
+              <span style="font-weight:600;">${window.TaskFlowApp.escapeHtml(t.title)}</span>
+              <span class="badge badge-deadline">${daysLeft >= 0 ? `${daysLeft}d left` : 'Overdue'}</span>
+            `;
+            deadlineContainer.appendChild(row);
+          });
+        }
+
+        // 8. Recent Activity
+        const recentContainer = document.getElementById('recentActivityList');
+        recentContainer.innerHTML = '';
+        recentActivity.slice(0, 3).forEach((item) => {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text-secondary);';
+          row.innerHTML = `
+            <span>${item.status === 'completed' ? '✅' : '📝'}</span>
+            <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${window.TaskFlowApp.escapeHtml(item.title)}</span>
+          `;
+          recentContainer.appendChild(row);
+        });
+      } catch (err) {
+        console.error('Dashboard load error:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.TaskManager.initModals(loadDashboard);
+      loadDashboard();
+
+      const quickSearch = document.getElementById('quickSearchInput');
+      if (quickSearch) {
+        quickSearch.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && quickSearch.value.trim()) {
+            window.location.href = `/tasks.html?search=${encodeURIComponent(quickSearch.value.trim())}`;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

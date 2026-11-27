@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Calendar &amp; Deadlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="brand">
+          <div class="brand-logo"><i data-lucide="sparkles"></i></div>
+          <div class="brand-text">
+            <h1>TaskFlow</h1>
+            <span>Plan it. Do it. Celebrate it. ✨</span>
+          </div>
+        </div>
+        <div class="nav-section-label">Workspace</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+            <li><a href="/tasks.html" class="nav-link"><i data-lucide="list-todo"></i> My Tasks</a></li>
+            <li><a href="/pending.html" class="nav-link"><i data-lucide="clock"></i> Pending Tasks</a></li>
+            <li><a href="/completed.html" class="nav-link"><i data-lucide="check-circle-2"></i> Completed Tasks</a></li>
+            <li><a href="/calendar.html" class="nav-link active"><i data-lucide="calendar-days"></i> Calendar</a></li>
+            <li><a href="/analytics.html" class="nav-link"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+            <li><a href="/settings.html" class="nav-link"><i data-lucide="settings"></i> Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-xp-card">
+        <div class="sidebar-xp-header">
+          <span id="sidebarLevel">Level 1</span>
+          <i data-lucide="award" style="width:16px;height:16px;"></i>
+        </div>
+        <div class="sidebar-xp-bar"><div class="sidebar-xp-fill" id="sidebarXpBar"></div></div>
+        <div class="sidebar-xp-meta">
+          <span id="sidebarXpLabel">0 XP</span>
+          <span>100 XP / Level</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i data-lucide="menu"></i></button>
+          <h2 style="font-size:1.05rem;font-weight:700;">Calendar &amp; Deadlines</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="streak-pill"><i data-lucide="flame" style="width:16px;height:16px;"></i><span id="topbarStreak">0 Day Streak</span></div>
+          <div class="xp-pill"><i data-lucide="sparkles" style="width:16px;height:16px;"></i><span id="topbarXp">0 XP</span></div>
+          <div class="user-chip">
+            <div class="user-avatar" id="userAvatar">S</div>
+            <div class="user-chip-info">
+              <div class="user-chip-name" data-user-name>B.Tech Student</div>
+              <div class="user-chip-role">Productivity Mode</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-header">
+          <div>
+            <h2 class="page-title">Calendar &amp; Deadlines</h2>
+            <p class="page-subtitle">Visualize your scheduled tasks and upcoming deadlines across the month.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="jumpDec2026Btn">Jump to Dec 2026</button>
+          </div>
+        </section>
+
+        <section class="card" style="margin-bottom:24px;">
+          <div class="calendar-header">
+            <button type="button" class="btn-icon" id="prevMonthBtn" aria-label="Previous Month"><i data-lucide="chevron-left"></i></button>
+            <h3 id="calendarMonthLabel" style="font-size:1.2rem;font-weight:800;">Month Year</h3>
+            <button type="button" class="btn-icon" id="nextMonthBtn" aria-label="Next Month"><i data-lucide="chevron-right"></i></button>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-weekday">Sun</div>
+            <div class="calendar-weekday">Mon</div>
+            <div class="calendar-weekday">Tue</div>
+            <div class="calendar-weekday">Wed</div>
+            <div class="calendar-weekday">Thu</div>
+            <div class="calendar-weekday">Fri</div>
+            <div class="calendar-weekday">Sat</div>
+          </div>
+          <div class="calendar-grid" id="calendarDaysGrid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i data-lucide="calendar-clock" style="color:#ec4899;"></i> Scheduled Deadlines</h3>
+          </div>
+          <div class="task-list" id="scheduledTasksList"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>TaskFlow</strong> – Calendar</span>
+        <span>Small Steps. Big Dreams. Magical Progress. ✨</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script>
+    let currentYear = new Date().getFullYear();
+    let currentMonth = new Date().getMonth();
+    let allTasksCache = [];
+
+    function renderCalendar() {
+      const monthLabel = document.getElementById('calendarMonthLabel');
+      const grid = document.getElementById('calendarDaysGrid');
+
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const startWeekday = firstDay.getDay();
+
+      monthLabel.textContent = firstDay.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      grid.innerHTML = '';
+
+      // Leading empty cells
+      for (let i = 0; i < startWeekday; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'calendar-day';
+        blank.style.opacity = '0.35';
+        grid.appendChild(blank);
+      }
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(currentMonth + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const isoDate = `${currentYear}-${mm}-${dd}`;
+
+        const dayTasks = allTasksCache.filter((t) => t.due_date && String(t.due_date).slice(0, 10) === isoDate);
+
+        const cell = document.createElement('div');
+        cell.className = `calendar-day ${isoDate === todayIso ? 'today' : ''} ${dayTasks.length > 0 ? 'has-tasks' : ''}`;
+        cell.innerHTML = `<span class="calendar-day-num">${day}</span>`;
+
+        dayTasks.forEach((t) => {
+          const pill = document.createElement('div');
+          pill.className = 'calendar-task-dot';
+          pill.title = t.title;
+          pill.textContent = t.title;
+          cell.appendChild(pill);
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    async function loadCalendarData() {
+      allTasksCache = await window.TaskManager.fetchTasks({ sort: 'deadline_asc' });
+      renderCalendar();
+
+      const scheduled = allTasksCache.filter((t) => Boolean(t.due_date));
+      window.TaskManager.renderTaskList(
+        document.getElementById('scheduledTasksList'),
+        scheduled,
+        'No tasks have due dates yet. Edit any task to assign a deadline!'
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCalendarData();
+
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('jumpDec2026Btn').addEventListener('click', () => {
+        currentYear = 2026;
+        currentMonth = 11; // December
+        renderCalendar();
+      });
+    });
+  </script>
+</body>
+</html>
